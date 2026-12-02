@@ -1,0 +1,22 @@
+[package]
+name = "router"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[package.metadata.myrmic]
+# The arena's web display (../web/dist) is compiled into the cell, so its
+# assets sit in the data segment on top of the usual stack and heap.
+heap_size = 131_072
+stack_size = 65_536
+initial_memory = 1_048_576
+max_memory = 1_048_576
+
+[dependencies]
+# Only `tank`, the actions a player's device sends; the LED drivers need esp-firmware.
+commons = { path = "../commons", default-features = false }
+# The socket gateway (`gateway::mount` with a request handler) is on jezza/gateway.
+myrmic-sdk = { git = "https://github.com/peeriot/myrmic.git", rev = "e477f34f" }
+
+serde = { version = "1", default-features = false, features = ["alloc", "derive"] }
+textus = { version = "0.4.0", default-features = false }

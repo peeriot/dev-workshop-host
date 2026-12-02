@@ -1,0 +1,13 @@
+[package]
+name = "commons"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Only `tank`: the actions a player's board sends to the router.
+# Trimmed from myrmic-demo/battle-arena/commons @ 5288bec (the LED drivers,
+# which need esp-firmware, are left out: the router never uses them).
+[workspace]
+
+[dependencies]
+serde = { version = "1.0.229", default-features = false, features = ["alloc", "derive"] }

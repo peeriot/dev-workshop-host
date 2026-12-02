@@ -1,0 +1,22 @@
+# The battle arena's runtime: hosts the router cell, with the gateway embedded,
+# so one process serves the display and its WebSocket.
+#
+#   myrmic rt start battle-arena/runtime.yml -n arena -d
+#   myrmic deploy battle-arena/router
+#
+# The display is then at http://<laptop>:8080/arena/.
+#
+# A command reaches a mailbox as soon as its mailbox event arrives; the poll
+# intervals below only bound how late one whose event was missed can be. A
+# button press crosses two mailboxes: the device's `tank` command into the
+# router's, then the router's frame into the gateway's.
+
+execution:
+  # The router's mailbox, and any other cell's on this runtime. Default 5000.
+  mailbox_poll_interval_ms: 200
+
+gateway:
+  port: 8080
+  # The gateway's mailbox, carrying the router's frames to the displays.
+  # Default 2000.
+  mailbox_poll_interval_ms: 200

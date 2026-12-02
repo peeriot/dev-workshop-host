@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battle Arena</title>
+  
+<link rel="stylesheet" crossorigin href="./index-kmn46fce.css"><script type="module" crossorigin src="./index-271rmj5g.js"></script></head>
+<body>
+  <header class="bar">
+    <h1>Battle Arena</h1>
+    <div class="status" id="status" data-state="connecting">
+      <span class="dot"></span>
+      <span id="status-text">Connecting…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="arena" id="arena">
+      <canvas id="canvas"></canvas>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>Scoreboard</h2>
+        <ol class="scores" id="scores"></ol>
+        <p class="empty" id="scores-empty">No tanks yet.</p>
+      </section>
+      <section class="panel feed-panel">
+        <h2>Events</h2>
+        <ol class="feed" id="feed"></ol>
+      </section>
+    </aside>
+  </main>
+
+  
+</body>
+</html>
